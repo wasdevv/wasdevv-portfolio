@@ -4,31 +4,27 @@ import { useEffect, useRef, useState } from "react"
 import { HeroBackground } from "@/components/hero-background"
 import { useHpTheme } from "./use-hp-theme"
 
-/** Opacity once the first screen has scrolled away: gone, so no particle ever sits behind content. */
-const REST_OPACITY = 0
+/** Opacity the horizon settles at once the first screen has scrolled away. */
+const REST_OPACITY = 0.3
 /** Animation speed once the first screen has scrolled away (1 = full speed). */
 const REST_SPEED = 0.2
 
-// Hero sky: the horizon is pinned to the viewport so scrolling never cuts it.
-// Full strength on the first screen, then it fades out completely over about
-// one screen of scrolling, so no particle sits behind text, bullets or
-// screenshots. Content-dense pages (`dimmed`) do not render it at all. When the page has a
+// Site-wide sky: the horizon is pinned to the viewport so scrolling never cuts
+// it. Full strength on the first screen, then it dims to REST_OPACITY so the
+// rest of the page keeps the atmosphere without hurting legibility. Past the
+// first screen it keeps moving, slowed down to REST_SPEED. When the page has a
 // closing #contact section, the horizon comes back to full strength and speed
 // as that section scrolls in, so the page ends where it started.
 // Light theme: the same canvas, inverted with the hue turned back round, so the
 // sky goes paper-white, the stars ink-dark and the planet stays violet. One
-// render loop either way, and the shader and its grain stay untouched. In light
-// the whole sky is also softened (LIGHT_OPACITY) so the dark dots never read as dust.
+// render loop either way, and the shader and its grain stay untouched.
 const LIGHT_FILTER = "invert(1) hue-rotate(180deg)"
-const LIGHT_OPACITY = 0.55
 
 export function SiteBackdrop({ dimmed = false, themable = false }: { dimmed?: boolean; themable?: boolean }) {
   const [theme] = useHpTheme()
   const light = themable && theme === "light"
   const ref = useRef<HTMLDivElement>(null)
   const [speed, setSpeed] = useState(dimmed ? REST_SPEED : 1)
-  const lightRef = useRef(light)
-  lightRef.current = light
 
   useEffect(() => {
     const el = ref.current
@@ -45,7 +41,7 @@ export function SiteBackdrop({ dimmed = false, themable = false }: { dimmed?: bo
         ? Math.min(1, Math.max(0, (vh - contact.getBoundingClientRect().top) / (vh * 0.8)))
         : 0
       const progress = away * (1 - back)
-      el.style.opacity = String((1 - (1 - REST_OPACITY) * progress) * (lightRef.current ? LIGHT_OPACITY : 1))
+      el.style.opacity = String(1 - (1 - REST_OPACITY) * progress)
       // Quantised so scrolling re-renders only every 5% of speed change.
       setSpeed(Math.round((1 - (1 - REST_SPEED) * progress) * 20) / 20)
     }
@@ -60,16 +56,14 @@ export function SiteBackdrop({ dimmed = false, themable = false }: { dimmed?: bo
       window.removeEventListener("scroll", onScroll)
       window.removeEventListener("resize", onScroll)
     }
-  }, [dimmed, light])
-
-  if (dimmed) return null
+  }, [dimmed])
 
   return (
     <div
       ref={ref}
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 -z-10"
-      style={light ? { filter: LIGHT_FILTER, opacity: LIGHT_OPACITY } : undefined}
+      style={{ ...(dimmed ? { opacity: REST_OPACITY } : null), ...(light ? { filter: LIGHT_FILTER } : null) }}
     >
       <HeroBackground flip speed={speed} />
       {/* Same bottom fade as omp.sh: the horizon sinks into the canvas colour. */}

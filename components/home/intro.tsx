@@ -5,6 +5,8 @@ import { usePrefersReducedMotion } from "./use-reduced-motion"
 import { useEffect, useRef, useState } from "react"
 import { useLanguage } from "@/components/language-provider"
 import { WordReveal, italicWordClass, toWords } from "./word-reveal"
+import { TrackRecord } from "./track-record"
+import { DataPlatformDiagram } from "./data-platform-diagram"
 
 // About, right after the hero. On desktop it is a 200vh scroll track with a
 // sticky 100vh stage. The text is readable from the first frame (the statement
@@ -68,7 +70,7 @@ function useSkillsStage() {
 function ScrubIntro() {
   const { t } = useLanguage()
   const c = t.home.intro
-  const ref = useRef<HTMLElement>(null)
+  const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress: raw } = useScroll({ target: ref, offset: ["start start", "end end"] })
   // Passing the progress through a function transform keeps framer-motion off
   // its native ScrollTimeline path, which maps target offsets wrongly with this
@@ -78,38 +80,51 @@ function ScrubIntro() {
   const textX = useTransform(p, SHIFT, [shift, 0])
 
   return (
-    <section id="about" ref={ref} aria-labelledby="intro-label" className="relative z-10 h-[200vh]">
-      <div className="sticky top-0 h-screen overflow-hidden">
-        <div
-          className={`mx-auto grid h-full w-full items-center pt-[var(--hp-nav-h,61px)] font-geist ${
-            wide
-              ? "max-w-[1680px] grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-16 px-20"
-              : "max-w-[1280px] px-8 lg:pl-40"
-          }`}
-        >
-          <motion.div className="min-w-0 max-w-[760px]" style={wide ? { x: textX } : undefined}>
-            <p id="intro-label" className={`mb-6 ${labelClass}`}>
-              {c.label}
-            </p>
-            <WordReveal
-              as="h2"
-              text={c.statement}
-              progress={p}
-              range={STATEMENT}
-              className="m-0 text-[clamp(1.6rem,min(2.9vw,5.4vh),3rem)] font-normal leading-[1.18] tracking-[-0.03em] text-hp-lilac"
-            />
-
-            <div className="mt-[4.5vh] max-w-[56ch] space-y-[1.6vh]">
-              {c.details.map((paragraph) => (
-                <p key={paragraph} className="m-0 text-[clamp(15px,1.85vh,17px)] leading-[1.6] text-hp-lilac-soft">
-                  {paragraph}
+    <section id="about" aria-labelledby="intro-label" className="relative z-10">
+      <div ref={ref} className="h-[200vh]">
+        <div className="sticky top-0 h-screen overflow-hidden">
+          <div
+            className={`mx-auto flex h-full w-full flex-col pt-[var(--hp-nav-h,61px)] font-geist ${
+              wide ? "max-w-[1680px] px-20" : "max-w-[1280px] px-8 lg:pl-40"
+            }`}
+          >
+            <div
+              className={`grid min-h-0 flex-1 items-center ${
+                wide ? "grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-16" : ""
+              }`}
+            >
+              <motion.div className="min-w-0 max-w-[760px]" style={wide ? { x: textX } : undefined}>
+                <p id="intro-label" className={`mb-6 ${labelClass}`}>
+                  {c.label}
                 </p>
-              ))}
-            </div>
-          </motion.div>
+                <WordReveal
+                  as="h2"
+                  text={c.statement}
+                  progress={p}
+                  range={STATEMENT}
+                  className="m-0 text-[clamp(1.6rem,min(2.9vw,5.4vh),3rem)] font-normal leading-[1.18] tracking-[-0.03em] text-hp-lilac"
+                />
 
-          {wide ? <SkillsPanel progress={p} /> : null}
+                <div className="mt-[4.5vh] max-w-[56ch] space-y-[1.6vh]">
+                  {c.details.map((paragraph) => (
+                    <p key={paragraph} className="m-0 text-[clamp(15px,1.85vh,17px)] leading-[1.6] text-hp-lilac-soft">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              </motion.div>
+
+              {wide ? <SkillsPanel progress={p} /> : null}
+            </div>
+          </div>
         </div>
+      </div>
+      {/* Below the stage: the data platform diagram, then the track record. */}
+      <div
+        className={`relative mx-auto -mt-[8vh] pb-8 ${wide ? "max-w-[1680px] px-20" : "max-w-[1280px] px-8 lg:pl-40"}`}
+      >
+        <DataPlatformDiagram />
+        <TrackRecord />
       </div>
     </section>
   )
@@ -285,6 +300,13 @@ function FlowIntro({ animate }: { animate: boolean }) {
           ))}
         </dl>
       </div>
+
+      <div className="mt-16">
+        <DataPlatformDiagram />
+      </div>
+      <motion.div {...reveal()}>
+        <TrackRecord />
+      </motion.div>
     </section>
   )
 }

@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { MoreTags, limitTags } from "./tags"
 import {
   AnimatePresence,
@@ -36,6 +37,7 @@ type Job = {
   featured?: number
   bullets: string[]
   stack?: string
+  links?: { label: string; href: string }[]
 }
 
 const VISIBLE = 4
@@ -190,6 +192,16 @@ function JobBlock({ job, showAll, showLess }: { job: Job; showAll: string; showL
             ))}
             <MoreTags rest={limitTags(job.stack.split(/\s*·\s*/)).rest} className="rounded-full border border-hp-line-2 bg-hp-bg/60 px-3.5 py-1.5 font-plex-mono text-[14px] text-hp-soft" />
           </motion.ul>
+        ) : null}
+
+        {job.links?.length ? (
+          <motion.p layout={reduce ? false : "position"} className="m-0 mt-5 flex flex-wrap gap-x-6 gap-y-2">
+            {job.links.map((l) => (
+              <Link key={l.href} href={l.href} className="font-medium text-hp-violet underline-offset-4 hover:underline">
+                {l.label} →
+              </Link>
+            ))}
+          </motion.p>
         ) : null}
       </div>
     </motion.li>
