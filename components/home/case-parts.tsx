@@ -1,5 +1,6 @@
 "use client"
 
+import { MoreTags, limitTags } from "./tags"
 import Link from "next/link"
 import type { ReactNode } from "react"
 import { motion } from "framer-motion"
@@ -74,8 +75,8 @@ export function FrameLabel({ children }: { children: ReactNode }) {
 export function CaseText({ copy, stack, href }: { copy: CaseCopy; stack: string; href?: string }) {
   return (
     <div className="min-w-0">
-      <h3 className="m-0 mb-2 text-[30px] font-bold leading-[1.15] tracking-[-0.01em] text-hp-lilac">{copy.title}</h3>
-      <p className="m-0 mb-5 font-plex-mono text-[13px] text-hp-violet">{copy.kicker}</p>
+      <h3 className="m-0 mb-2 text-[30px] font-semibold leading-[1.15] tracking-[-0.03em] text-hp-lilac">{copy.title}</h3>
+      <p className="m-0 mb-5 font-plex-mono text-[13px] text-hp-lilac-dim">{copy.kicker}</p>
       <p className="m-0 mb-4 text-[clamp(1.25rem,1.05rem+0.6vw,1.6rem)] font-medium leading-snug tracking-[-0.01em] text-hp-lilac">
         {toWords(copy.lead).map((w, i) => (
           <span key={i}>
@@ -95,7 +96,7 @@ export function CaseText({ copy, stack, href }: { copy: CaseCopy; stack: string;
             }`}
           >
             <dt className="text-[13px] leading-snug text-hp-lilac-dim">{f.label}</dt>
-            <dd className="m-0 text-[clamp(1.6rem,1.2rem+1.2vw,2.25rem)] font-medium leading-none tracking-[-0.03em] text-hp-violet">
+            <dd className="m-0 text-[clamp(1.6rem,1.2rem+1.2vw,2.25rem)] font-semibold leading-none tracking-[-0.03em] text-hp-lilac">
               <CountUp text={f.value} />
             </dd>
           </div>
@@ -120,7 +121,7 @@ export function CaseText({ copy, stack, href }: { copy: CaseCopy; stack: string;
       </div>
 
       <ul aria-label="Stack" className="m-0 mb-7 flex list-none flex-wrap gap-2 p-0">
-        {stack.split(" · ").map((tech) => (
+        {limitTags(stack.split(" · ")).shown.map((tech) => (
           <li
             key={tech}
             className="rounded-full border border-hp-line-2 px-3 py-1 font-plex-mono text-[13px] text-hp-lilac-soft"
@@ -128,6 +129,7 @@ export function CaseText({ copy, stack, href }: { copy: CaseCopy; stack: string;
             {tech}
           </li>
         ))}
+            <MoreTags rest={limitTags(stack.split(" · ")).rest} className="rounded-full border border-hp-line-2 px-3 py-1 font-plex-mono text-[13px] text-hp-lilac-soft" />
       </ul>
       {href ? (
         <Link href={href} className="font-semibold text-hp-violet hover:underline hover:underline-offset-4">

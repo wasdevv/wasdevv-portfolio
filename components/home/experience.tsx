@@ -1,5 +1,7 @@
 "use client"
 
+import Link from "next/link"
+import { MoreTags, limitTags } from "./tags"
 import {
   AnimatePresence,
   LayoutGroup,
@@ -35,6 +37,7 @@ type Job = {
   featured?: number
   bullets: string[]
   stack?: string
+  links?: { label: string; href: string }[]
 }
 
 const VISIBLE = 4
@@ -179,7 +182,7 @@ function JobBlock({ job, showAll, showLess }: { job: Job; showAll: string; showL
             aria-label="Stack"
             className="m-0 mt-6 flex max-w-[72ch] list-none flex-wrap gap-2 p-0"
           >
-            {job.stack.split(/\s*·\s*/).map((tech) => (
+            {limitTags(job.stack.split(/\s*·\s*/)).shown.map((tech) => (
               <li
                 key={tech}
                 className="rounded-full border border-hp-line-2 bg-hp-bg/60 px-3.5 py-1.5 font-plex-mono text-[14px] text-hp-soft"
@@ -187,7 +190,18 @@ function JobBlock({ job, showAll, showLess }: { job: Job; showAll: string; showL
                 {tech}
               </li>
             ))}
+            <MoreTags rest={limitTags(job.stack.split(/\s*·\s*/)).rest} className="rounded-full border border-hp-line-2 bg-hp-bg/60 px-3.5 py-1.5 font-plex-mono text-[14px] text-hp-soft" />
           </motion.ul>
+        ) : null}
+
+        {job.links?.length ? (
+          <motion.p layout={reduce ? false : "position"} className="m-0 mt-5 flex flex-wrap gap-x-6 gap-y-2">
+            {job.links.map((l) => (
+              <Link key={l.href} href={l.href} className="font-medium text-hp-violet underline-offset-4 hover:underline">
+                {l.label} →
+              </Link>
+            ))}
+          </motion.p>
         ) : null}
       </div>
     </motion.li>
@@ -207,8 +221,8 @@ function StatCard({ stat, delay }: { stat: { value: string; label: string; detai
         transition: { duration: 0.4, ease, delay },
       }
   return (
-    <motion.li {...motionProps} className="rounded-xl border border-hp-line-2 bg-hp-bg/70 px-4 py-4">
-      <p className="m-0 font-geist text-[clamp(1.25rem,1rem+0.8vw,1.75rem)] font-medium leading-tight tracking-[-0.02em] text-hp-violet">
+    <motion.li {...motionProps} className="rounded-xl border border-hp-line-2 bg-hp-band px-4 py-4">
+      <p className="m-0 font-geist text-[clamp(1.25rem,1rem+0.8vw,1.75rem)] font-semibold leading-tight tracking-[-0.02em] text-hp-fg">
         {/^\D{0,2}\d/.test(stat.value) ? <CountUp text={stat.value} /> : stat.value}
       </p>
       <p className="m-0 mt-2 text-sm font-medium text-hp-fg">{stat.label}</p>
@@ -267,16 +281,14 @@ function BulletText({ text }: { text: string }) {
   )
 }
 
-/** Bold run: a before→after pair gets the "after" in violet with a count-up. */
+/** Bold run (a before→after pair or a figure): bold ink, no accent colour. */
 function Figure({ text }: { text: string }) {
   const pair = text.match(PAIR)
   if (pair && /\d/.test(pair[3])) {
     return (
       <strong className="font-semibold text-hp-fg">
         {pair[1]} {pair[2]}{" "}
-        <span className="text-hp-violet">
-          <CountUp text={pair[3]} />
-        </span>
+        <CountUp text={pair[3]} />
       </strong>
     )
   }

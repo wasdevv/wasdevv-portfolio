@@ -22,7 +22,7 @@ export function HomeBugCase() {
         <div className="min-w-0 flex-[1_1_400px]">
           <h2
             id="case-title"
-            className="m-0 mb-6 text-[40px] font-bold leading-[1.12] tracking-[-0.02em]"
+            className="m-0 mb-6 text-[40px] font-semibold leading-[1.12] tracking-[-0.04em]"
           >
             {c.title}
           </h2>

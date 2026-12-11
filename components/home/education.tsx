@@ -45,7 +45,7 @@ export function HomeEducation() {
           {t.spokenLanguages.items.map((l) => (
             <li key={l.language}>
               <p className="m-0 font-semibold text-hp-fg">{l.language}</p>
-              <p className="m-0 mt-0.5 font-plex-mono text-[13px] text-hp-violet">{l.level}</p>
+              <p className="m-0 mt-0.5 font-plex-mono text-[13px] text-hp-lilac-soft">{l.level}</p>
             </li>
           ))}
         </ul>

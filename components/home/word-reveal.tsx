@@ -4,20 +4,17 @@ import { motion, useInView, useTransform, type MotionValue } from "framer-motion
 import { usePrefersReducedMotion } from "./use-reduced-motion"
 import { useRef } from "react"
 
-// Word-by-word reveal shared by the homepage sections: each word goes from
-// faint and blurred to sharp. Two triggers:
-//   - `progress` (+ `range`): scrubbed by a scroll progress value (About);
-//   - otherwise: plays once when the element enters the viewport (Experience).
-// prefers-reduced-motion renders plain text. "*text*" marks italic serif words.
+// Heading text shared by the homepage sections. Text is never blurred: in
+// viewport mode the whole line does a short fade + 8px rise (250 ms) once it
+// enters the screen; in scroll mode (`progress` + `range`) each word goes from
+// 45% to full opacity. prefers-reduced-motion renders plain text.
+// "*text*" marks italic serif words.
 
-/** Start and end of every word's transition. */
-const FROM = { opacity: 0.15, filter: "blur(8px)" }
-const TO = { opacity: 1, filter: "blur(0px)" }
+/** Start and end opacity of a word in scroll mode. */
+const FROM = { opacity: 0.45 }
+const TO = { opacity: 1 }
 /** How many words are mid-transition at once (scroll mode). */
 const SPREAD = 4
-/** Seconds per word and between words (viewport mode). */
-const WORD_DURATION = 0.5
-const WORD_STAGGER = 0.035
 
 export const italicWordClass = "font-serif-i text-[1.08em] italic tracking-normal text-hp-violet"
 
@@ -60,7 +57,7 @@ export function WordReveal({
 }) {
   const reduce = usePrefersReducedMotion()
   const ref = useRef<HTMLElement>(null)
-  const inView = useInView(ref, { once: true, amount: 0.5 })
+  const inView = useInView(ref, { once: true, amount: 0.2 })
   const words = toWords(text)
 
   const [start, end] = range
@@ -68,8 +65,19 @@ export function WordReveal({
   const win = span * Math.min(0.5, SPREAD / words.length)
   const step = (span - win) / Math.max(1, words.length - 1)
 
+  // Viewport mode: one short fade/rise for the whole line.
+  const MotionTag = motion[Tag]
+  const enter =
+    reduce || progress
+      ? {}
+      : {
+          initial: { opacity: 0, y: 8 },
+          animate: inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 },
+          transition: { duration: 0.25, ease: "easeOut" as const, delay: Math.min(delay, 0.1) },
+        }
+
   return (
-    <Tag ref={ref as React.Ref<never>} className={className}>
+    <MotionTag ref={ref as React.Ref<never>} className={className} {...enter}>
       {words.map((w, i) => (
         <span key={i}>
           {i > 0 && !w.glued ? " " : null}
@@ -85,18 +93,11 @@ export function WordReveal({
               {w.text}
             </ScrubWord>
           ) : (
-            <motion.span
-              className={`inline-block ${w.italic ? italicWordClass : ""}`}
-              initial={FROM}
-              animate={inView ? TO : FROM}
-              transition={{ duration: WORD_DURATION, ease: "easeOut", delay: delay + i * WORD_STAGGER }}
-            >
-              {w.text}
-            </motion.span>
+            <span className={w.italic ? italicWordClass : undefined}>{w.text}</span>
           )}
         </span>
       ))}
-    </Tag>
+    </MotionTag>
   )
 }
 
@@ -114,9 +115,8 @@ function ScrubWord({
   children: string
 }) {
   const opacity = useTransform(progress, [from, to], [FROM.opacity, TO.opacity])
-  const filter = useTransform(progress, [from, to], [FROM.filter, TO.filter])
   return (
-    <motion.span className={`inline-block ${className}`} style={{ opacity, filter }}>
+    <motion.span className={`inline-block ${className}`} style={{ opacity }}>
       {children}
     </motion.span>
   )

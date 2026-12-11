@@ -1,5 +1,6 @@
 "use client"
 
+import { MoreTags, limitTags } from "@/components/home/tags"
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { motion } from "framer-motion"
@@ -113,11 +114,12 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
       <div className="min-w-0">
         <p className="m-0 max-w-[70ch] leading-[1.6] text-hp-lilac-soft">{item.summary}</p>
         <ul aria-label="Stack" className="m-0 mt-3 flex list-none flex-wrap gap-1.5 p-0">
-          {project.tags.map((tag) => (
+          {limitTags(project.tags).shown.map((tag) => (
             <li key={tag} className="rounded border border-hp-line-2 px-2 py-[2px] font-plex-mono text-[12px] text-hp-lilac-dim">
               {tag}
             </li>
           ))}
+            <MoreTags rest={limitTags(project.tags).rest} className="rounded border border-hp-line-2 px-2 py-[2px] font-plex-mono text-[12px] text-hp-lilac-dim" />
         </ul>
       </div>
 

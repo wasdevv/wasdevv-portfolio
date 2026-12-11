@@ -421,6 +421,8 @@ type Dict = {
       obrahub: string
       swarm: string
       serverless: string
+      dataPlatform: string
+      howIWork: string
       experience: string
       about: string
       skills: string
@@ -437,6 +439,7 @@ type Dict = {
       pitchMore: string
       pitchStrong: string
       downloadResume: string
+      howIWork: string
       emailMe: string
       shippedFor: string
       clients: string[]
@@ -448,6 +451,10 @@ type Dict = {
       statement: string
       details: string[]
       more: string
+      record: {
+        label: string
+        items: { kicker: string; title: string; summary: string; href?: string; link?: string }[]
+      }
     }
     sectionIndex: {
       label: string
@@ -568,6 +575,8 @@ type Dict = {
         featured?: number
         bullets: string[]
         stack?: string
+        /** Case pages for this job, shown under the stack. */
+        links?: { label: string; href: string }[]
       }[]
     }
     howIWork: {
@@ -622,7 +631,7 @@ const en: Dict = {
         { value: "3.5s → 180ms", label: "p99 latency cut" },
         { value: "63,000×", label: "faster queries on 14M+ rows" },
         { value: "80h → 7min", label: "CSV export pipeline" },
-        { value: "35% → 89%", label: "test coverage via CI/CD" },
+        { value: "35% → 85%", label: "test coverage via CI/CD" },
         { value: "99.9%", label: "production uptime" },
       ],
       facts: {
@@ -645,7 +654,7 @@ const en: Dict = {
             "Building multi-tenant SaaS systems with Rails, PostgreSQL, Redis and React. Cut a critical endpoint from 3.5 seconds to 180 milliseconds and kept reliable workflows running at scale.",
           tags: ["Ruby on Rails", "PostgreSQL", "React", "Redis"],
           bullets: [
-            "Optimized a critical endpoint, cutting latency from **3.5s to 180ms** (-94%) by identifying **N+1** queries, implementing **eager loading** and **3-layer Redis caching**, impacting **100k+ requests/day**.",
+            "Optimized a critical endpoint, cutting latency from **3.5s to 180ms** (-94%) by identifying **N+1** queries, implementing **eager loading** and **3-layer Redis caching**, impacting **10k+ requests/day**.",
             "Rearchitected the CSV report export pipeline, replacing synchronous processing with an asynchronous architecture using **Sidekiq**, **PostgreSQL COPY**, streaming and **Amazon S3**, reducing export time of 1.77M records from ~80h to 7min (~600×).",
             "Optimized PostgreSQL queries on a base with **14M+ records**, designing composite indexes and refining query strategies that cut response time from **12.7s to 0.2ms** (~63,000×).",
             "Designed and delivered from scratch the **Extrato de Débitos** (Debt Statement) module with dynamic search over millions of tax debt installments, sustaining **17 incremental releases in 5 months** as the main author; eliminated N+1 in polymorphic associations (not resolvable by Rails eager loading) via manual preload, replaced in-memory ID loading with SQL subqueries and closed recurring 500 errors in production.",
@@ -653,7 +662,7 @@ const en: Dict = {
             "Reduced write cost on high-volume tables by removing **33 unused indexes** and adding unique indexes on join tables via concurrent migrations (`algorithm: :concurrently`) applied with zero downtime.",
             "Diagnosed and fixed a race condition emitting duplicate protocol numbers in a municipal administrative system (same protocol generated 3× under double-click), replacing `SELECT MAX(number)+1` without lock with **pg_advisory_xact_lock** scoped by department and year, preserving cross-department concurrency, with explicit transaction guard and uniqueness validation as second defense layer.",
             "Architected and implemented the integration with the external **SINAL API**, documented in **OpenAPI/Swagger**, processing **100k+ records/month** in a **multi-tenant** environment, applying **Faraday**, **distributed Circuit Breaker (Stoplight)**, **Retry with Exponential Backoff**, **Outbox Pattern**, advisory locks in **PostgreSQL** and **Sidekiq** for asynchronous processing, sustaining **99.9% uptime** and zero duplicate records even with an unstable provider.",
-            "Built automated test suites with **RSpec** and **Capybara**, raising coverage from **35% to 89%** and reducing production bugs through robust **CI/CD** pipelines, with **RuboCop** and **Brakeman** for static analysis and security.",
+            "Built automated test suites with **RSpec** and **Capybara**, raising coverage from **35% to 85%** and reducing production bugs through robust **CI/CD** pipelines, with **RuboCop** and **Brakeman** for static analysis and security.",
             "Evolved the critical **Acordos de Dívida Ativa** (Active Debt Agreements) module in a **multi-tenant** architecture serving **50+ municipalities**, during the system migration from **Rails 7 to Rails 8**, structured with **Devise**, **Service Objects** and **Form::Builder** to encapsulate complex fiscal rules, delivering **15+ per-municipality customizations via feature flags**, cutting delivery time by **60%**, zeroing cross-tenant regressions and reducing module-related support tickets by **59%**.",
             "Monitored production applications using observability tools (**Datadog**), identifying and resolving incidents proactively before they affected end users.",
             "Hands-on experience with **Kubernetes** in production (accessed via **Pritunl VPN**), using **ArgoCD** (GitOps), **Headlamp** and **Grafana** for continuous deploy, cluster management and incident monitoring in a high-availability environment.",
@@ -911,13 +920,13 @@ const en: Dict = {
     items: [
       {
         quote:
-          "I worked with Washington on the Compras project, where he played a key role in raising the application's technical quality. Beyond shipping improvements to the project, he structured an automated testing initiative that took the RSpec suite's coverage from 35% to 89%. Along the way, Washington mentored me: creating and organizing testing cards in Trello, explaining which scenarios had to be covered and reviewing my implementations. His guidance helped me better understand RSpec, testing best practices and why preventing regressions matters. Washington showed not only technical knowledge but also organization, patience and a real ability to share what he knows. His leadership was essential to making the project more reliable and to my own professional growth.",
+          "I worked with Washington on the Compras project, where he played a key role in raising the application's technical quality. Beyond shipping improvements to the project, he structured an automated testing initiative that took the RSpec suite's coverage from 35% to 85%. Along the way, Washington mentored me: creating and organizing testing cards in Trello, explaining which scenarios had to be covered and reviewing my implementations. His guidance helped me better understand RSpec, testing best practices and why preventing regressions matters. Washington showed not only technical knowledge but also organization, patience and a real ability to share what he knows. His leadership was essential to making the project more reliable and to my own professional growth.",
         name: "Developer · Was Advisory",
         role: "RSpec mentorship · Compras project",
       },
       {
         quote:
-          "I had the chance to be mentored by Washington as the Compras project evolved. He was put in charge of guiding two developers in creating and improving the system's automated tests, organizing the work through Trello cards and following our technical progress. Washington took part directly in the changes to the project and led the work that raised the RSpec suite's coverage from 35% to 89%. During the mentorship he helped us spot the scenarios that mattered, write more reliable specs and understand how tests protect business rules against regressions. His work combined technical execution, leadership and knowledge sharing. Besides significantly improving the project's quality, Washington created an environment where we could grow as developers and take on tasks with more autonomy.",
+          "I had the chance to be mentored by Washington as the Compras project evolved. He was put in charge of guiding two developers in creating and improving the system's automated tests, organizing the work through Trello cards and following our technical progress. Washington took part directly in the changes to the project and led the work that raised the RSpec suite's coverage from 35% to 85%. During the mentorship he helped us spot the scenarios that mattered, write more reliable specs and understand how tests protect business rules against regressions. His work combined technical execution, leadership and knowledge sharing. Besides significantly improving the project's quality, Washington created an environment where we could grow as developers and take on tasks with more autonomy.",
         name: "Developer · Was Advisory",
         role: "RSpec mentorship · Compras project",
       },
@@ -1795,6 +1804,8 @@ push main ───→ deploy dev ─→ deploy prod (manual approval)`,
       more: "More",
       lightMode: "Switch to light mode",
       projects: "Projects",
+      dataPlatform: "Data platform",
+      howIWork: "How I work",
       darkMode: "Switch to dark mode",
       obrahub: "ObraHub",
       swarm: "Swarm",
@@ -1814,6 +1825,7 @@ push main ───→ deploy dev ─→ deploy prod (manual approval)`,
       pitchMore: "Performance, reliability and scalable architecture. From complex backend systems to polished user experiences.",
       pitchStrong: "Complex problems. Elegant solutions. Measurable impact.",
       downloadResume: "Download resume",
+      howIWork: "How I work",
       emailMe: "Email me",
       shippedFor: "shipped for",
       clients: ["Pare.Ai", "W/P Advisory", "Universe Pro", "Tork", "GoTechDS"],
@@ -1823,7 +1835,7 @@ push main ───→ deploy dev ─→ deploy prod (manual approval)`,
           "4 years of Ruby on Rails in production",
           "PostgreSQL tuned on 14M+ rows",
           "p99 latency 3.5 s → 180 ms",
-          "test coverage 35% → 89%",
+          "test coverage 35% → 85%",
           "resume.pdf ready to download",
         ],
         ready: "ready",
@@ -1848,6 +1860,15 @@ push main ───→ deploy dev ─→ deploy prod (manual approval)`,
         "I enjoy solving complex engineering problems, improving developer workflows, and turning ambitious ideas into dependable software.",
       ],
       more: "More about me",
+      record: {
+        label: "Track record",
+        items: [
+          { kicker: "01", title: "Built complex systems", summary: "A multi-tenant tax SaaS for **50+ municipalities** and an AWS data lakehouse processing **2.4 TB a day**, with **57% lower** query cost.", href: "/data-platform", link: "Data platform case" },
+          { kicker: "02", title: "Solved real problems", summary: "Closed a flaw that exposed **242k records** across municipalities; ended duplicate numbers with **advisory locks**." },
+          { kicker: "03", title: "Made architecture decisions", summary: "**Transactional outbox**, idempotency keys and circuit breakers: no external failure loses or duplicates a record." },
+          { kicker: "04", title: "Delivered measurable results", summary: "Rails 4 → 7 on **300k+ lines** with no downtime; monthly measurement from **55.8 s to 0.4 s**." },
+        ],
+      },
     },
     sectionIndex: {
       label: "Sections",
@@ -1862,10 +1883,10 @@ push main ───→ deploy dev ─→ deploy prod (manual approval)`,
       label: "// Measured in production",
       heading: "Before → after, *on real traffic*",
       items: [
-        { label: "critical endpoint · 100k req/day", before: "3.5 s", after: "180 ms", value: 19, start: 1, unit: "×", word: "faster", kind: "time", from: 1, to: 180 / 3500 },
+        { label: "critical endpoint · 10k+ req/day", before: "3.5 s", after: "180 ms", value: 19, start: 1, unit: "×", word: "faster", kind: "time", from: 1, to: 180 / 3500 },
         { label: "csv export · 1.77M rows", before: "~80 h", after: "7 min", value: 690, start: 1, prefix: "~", unit: "×", word: "faster", kind: "time", from: 1, to: 7 / 4800 },
         { label: "query · 14M rows", before: "12.7 s", after: "0.2 ms", value: 0.2, start: 12700, decimals: 1, unit: " ms", word: "", note: "composite index", kind: "time", from: 1, to: 0.2 / 12700 },
-        { label: "test coverage · rspec", before: "35%", after: "89%", value: 54, start: 0, prefix: "+", unit: "", word: "pts", kind: "growth", from: 0.35, to: 0.89 },
+        { label: "test coverage · rspec", before: "35%", after: "85%", value: 50, start: 0, prefix: "+", unit: "", word: "pts", kind: "growth", from: 0.35, to: 0.85 },
       ],
     },
     highlights: [
@@ -2018,7 +2039,7 @@ push main ───→ deploy dev ─→ deploy prod (manual approval)`,
         },
         {
           quote:
-            "He structured an automated testing initiative that took the RSpec suite's coverage from 35% to 89%. Along the way he mentored me: creating testing cards in Trello, explaining which scenarios had to be covered and reviewing my implementations.",
+            "He structured an automated testing initiative that took the RSpec suite's coverage from 35% to 85%. Along the way he mentored me: creating testing cards in Trello, explaining which scenarios had to be covered and reviewing my implementations.",
           name: "Samuel",
           role: "Developer · W/P Advisory",
           context: "Compras project · RSpec mentorship",
@@ -2048,8 +2069,10 @@ push main ───→ deploy dev ─→ deploy prod (manual approval)`,
           period: "Dec 2026 – Present",
           role: "Mid-level Developer (Pleno I)",
           company: "Pare.Ai (on track to Senior)",
-          bullets: [],
-          stack: "Node.js · React · React Native · Delphi",
+          bullets: [
+            "Built and integrated AI-powered workflows using n8n, OpenAI APIs, and large language models (LLMs) to streamline repetitive tasks, improve response efficiency, and support business operations.",
+          ],
+          stack: "Node.js · TypeScript · React · React Native · Delphi · n8n · OpenAI API",
         },
         {
           period: "Aug 2026 – Present",
@@ -2076,15 +2099,16 @@ push main ───→ deploy dev ─→ deploy prod (manual approval)`,
             "**Test quality and automation:** a suite of about 1,900 RSpec, Capybara and Cuprite tests at 95% line coverage, with an extra run under RLS in CI plus Brakeman and Bundler Audit security checks.",
           ],
           stack: "Ruby on Rails 8.1 · Ruby 4 · PostgreSQL · Hotwire · Tailwind CSS 4 · Asaas · AWS S3 · RSpec · Docker · Railway",
+          links: [{ label: "Tork case study", href: "/tork" }],
         },
         {
           period: "Aug 2023 – Nov 2026",
           role: "Full-Stack Developer",
-          company: "W/P Advisory (contract)",
+          company: "W/P Advisory (contract with 3 clients)",
           summary:
             "Rails backend for a multi-tenant tax and debt platform serving 50+ municipalities. Led performance work, the Debt Statement module, the SINAL API integration and the Rails 7 → 8 migration of the debt agreements module.",
           bullets: [
-            "Cut a critical endpoint from **3.5 s to 180 ms** by removing N+1 queries and adding a 3-layer Redis cache, on 100k+ requests a day.",
+            "Cut a critical endpoint from **3.5 s to 180 ms** by removing N+1 queries and adding a 3-layer Redis cache, on 10k+ requests a day.",
             "Rebuilt the CSV export as an async pipeline (Sidekiq, PostgreSQL COPY, streaming to S3): 1.77M records went from **~80 h to 7 min**.",
             "Designed composite indexes on a 14M-row base, taking a query from **12.7 s to 0.2 ms**.",
             "Built the Debt Statement module from scratch as main author, **17 releases in 5 months**, and closed its recurring 500 errors.",
@@ -2092,11 +2116,12 @@ push main ───→ deploy dev ─→ deploy prod (manual approval)`,
             "Integrated the SINAL API (**100k+ records/month**) with circuit breaker, retries and outbox: 99.9% uptime and zero duplicates on an unstable provider.",
             "Fixed a race that issued the same protocol number 3× on double-click, using a scoped `pg_advisory_xact_lock`.",
             "Removed **33 unused indexes** and added unique ones with concurrent migrations, zero downtime.",
-            "Raised test coverage from **35% to 89%** with RSpec and Capybara, plus RuboCop and Brakeman in CI.",
+            "Raised test coverage from **35% to 85%** with RSpec and Capybara, plus RuboCop and Brakeman in CI.",
             "Evolved the Debt Agreements module through the Rails 7 → 8 migration with **15+ per-municipality** feature flags: 60% faster delivery, 59% fewer support tickets.",
             "Ran production on Kubernetes with ArgoCD, Grafana and Datadog, catching incidents before users did.",
           ],
-          stack: "Rails · PostgreSQL · Sidekiq · Redis · Kubernetes · Datadog",
+          stack: "Rails · Python · Node.js · React · React Native · Delphi · PostgreSQL · Sidekiq · Redis · Kubernetes · Datadog",
+          links: [{ label: "How I work: the decisions behind these numbers", href: "/how-i-work" }],
         },
         {
           period: "Jun 2023 – Jul 2023",
@@ -2169,13 +2194,18 @@ push main ───→ deploy dev ─→ deploy prod (manual approval)`,
         },
         {
           label: "DevOps & cloud",
-          production: ["Sidekiq", "Kubernetes", "ArgoCD", "Datadog", "Grafana", "AWS S3", "Docker", "CI/CD", "Git", "Linux"],
-          builtWith: ["Terraform", "AWS Lambda", "Solid Queue", "RabbitMQ", "OpenTelemetry"],
+          production: ["Sidekiq", "Docker", "AWS S3", "AWS Lambda", "AWS SQS", "EventBridge", "Terraform", "Datadog", "Kubernetes", "ArgoCD", "Grafana", "CI/CD", "Git", "Linux"],
+          builtWith: ["Solid Queue", "RabbitMQ", "OpenTelemetry"],
         },
         {
           label: "Testing & quality",
           production: ["RSpec", "TDD", "Capybara", "RuboCop", "Brakeman", "Jest", "Vitest", "Supertest", "Playwright", "Cypress", "Testcontainers", "MSW", "ESLint", "Prettier", "Stryker"],
           builtWith: ["Selenium"],
+        },
+        {
+          label: "Data engineering",
+          production: ["AWS Glue", "PySpark", "Airflow (MWAA)", "Athena", "Apache Iceberg", "Step Functions", "DynamoDB", "ETL / ELT", "PostgreSQL COPY"],
+          builtWith: ["SageMaker"],
         },
         {
           label: "Architecture",
@@ -2235,7 +2265,7 @@ const pt: Dict = {
         { value: "3,5s → 180ms", label: "redução de latência p99" },
         { value: "63.000×", label: "queries mais rápidas em 14M+ linhas" },
         { value: "80h → 7min", label: "pipeline de export CSV" },
-        { value: "35% → 89%", label: "cobertura de testes via CI/CD" },
+        { value: "35% → 85%", label: "cobertura de testes via CI/CD" },
         { value: "99,9%", label: "uptime em produção" },
       ],
       facts: {
@@ -2258,7 +2288,7 @@ const pt: Dict = {
             "Construção de sistemas SaaS multi-tenant com Rails, PostgreSQL, Redis e React. Reduzi um endpoint crítico de 3,5 segundos para 180 milissegundos e mantive fluxos confiáveis rodando em escala.",
           tags: ["Ruby on Rails", "PostgreSQL", "React", "Redis"],
           bullets: [
-            "Otimizei endpoint crítico reduzindo latência de **3,5s para 180ms** (-94%) através de identificação de queries **N+1**, implementação de **eager loading** e **cache Redis em 3 camadas**, impactando **100k+ requisições/dia**.",
+            "Otimizei endpoint crítico reduzindo latência de **3,5s para 180ms** (-94%) através de identificação de queries **N+1**, implementação de **eager loading** e **cache Redis em 3 camadas**, impactando **10k+ requisições/dia**.",
             "Rearquitetei o pipeline de exportação de relatórios CSV, substituindo o processamento síncrono por uma arquitetura assíncrona com **Sidekiq**, **PostgreSQL COPY**, streaming e **Amazon S3**, reduzindo o tempo de exportação de 1,77M registros de ~80h para 7min (~600×).",
             "Otimizei consultas PostgreSQL em uma base com **14M+ registros**, projetando índices compostos e refinando estratégias de consulta que reduziram o tempo de resposta de **12,7s para 0,2ms** (~63.000×).",
             "Projetei e implementei do zero o módulo de **Extrato de Débitos** com busca dinâmica sobre base com milhões de parcelas de dívida ativa, sustentando **17 entregas incrementais em 5 meses** como autor principal; eliminei N+1 em associações polimórficas (não resolvíveis por eager loading do Rails) via preload manual, substituí carregamento de IDs em memória por subqueries SQL e encerrei erros 500 recorrentes em produção.",
@@ -2266,7 +2296,7 @@ const pt: Dict = {
             "Reduzi o custo de escrita em tabelas de alto volume removendo **33 índices não utilizados** e adicionando índices únicos em tabelas de junção, via migrations concorrentes (`algorithm: :concurrently`) aplicadas sem downtime.",
             "Diagnostiquei e corrigi race condition que emitia números de protocolo duplicados em sistema de processos administrativos municipais (mesmo protocolo gerado 3× sob duplo-clique), substituindo `SELECT MAX(number)+1` sem lock por **pg_advisory_xact_lock** escopado por departamento e ano, preservando concorrência entre departamentos, com guarda de transação explícita e validação de unicidade como segunda camada de defesa.",
             "Arquitetei e implementei a integração com a API externa (**SINAL**), documentada em **OpenAPI/Swagger**, que processava **100k+ registros/mês** em ambiente **multi-tenant**, aplicando **Faraday**, **Circuit Breaker distribuído (Stoplight)**, **Retry com Exponential Backoff**, **Outbox Pattern**, advisory locks no **PostgreSQL** e **Sidekiq** para processamento assíncrono, o que sustentou **99,9% de disponibilidade** e zero duplicação de cadastros mesmo com o fornecedor instável.",
-            "Implementei suítes de testes automatizados com **RSpec** e **Capybara**, aumentando a cobertura de testes de **35% para 89%** e reduzindo bugs em produção graças a pipelines de **CI/CD** robustos, com **RuboCop** e **Brakeman** para análise estática e segurança.",
+            "Implementei suítes de testes automatizados com **RSpec** e **Capybara**, aumentando a cobertura de testes de **35% para 85%** e reduzindo bugs em produção graças a pipelines de **CI/CD** robustos, com **RuboCop** e **Brakeman** para análise estática e segurança.",
             "Evoluí o módulo crítico de **Acordos de Dívida Ativa** em arquitetura **multi-tenant** atendendo **50+ municípios**, durante a migração do sistema do **Rails 7 para o Rails 8**, estruturado com **Devise**, **Service Objects** e **Form::Builder** para encapsular regras fiscais complexas, entregando **15+ customizações específicas por prefeitura via feature flags**, o que reduziu em **60% o tempo de entrega** de demandas municipais, zerou regressões cross-tenant e cortou em **59% os chamados de suporte** relacionados ao módulo.",
             "Monitorei aplicações em produção utilizando ferramentas de observabilidade (**Datadog**), identificando e resolvendo incidentes de forma proativa antes que afetassem o usuário final.",
             "Atuação prática em **Kubernetes** em produção (acesso via **Pritunl VPN**), utilizando **ArgoCD** (GitOps), **Headlamp** e **Grafana** para deploy contínuo, gestão de cluster e monitoramento de incidentes em ambiente de alta disponibilidade.",
@@ -2524,13 +2554,13 @@ const pt: Dict = {
     items: [
       {
         quote:
-          "Trabalhei com Washington no projeto Compras, no qual ele teve um papel fundamental na evolução da qualidade técnica da aplicação. Além de implementar melhorias no projeto, ele estruturou uma iniciativa de testes automatizados que aumentou a cobertura da suíte RSpec de 35% para 89%. Durante esse processo, Washington foi responsável por me mentorar, criando e organizando cards de testes no Trello, explicando os cenários que deveriam ser cobertos e revisando minhas implementações. Sua orientação me ajudou a compreender melhor RSpec, boas práticas de testes e a importância de prevenir regressões. Washington demonstrou não apenas conhecimento técnico, mas também organização, paciência e capacidade de compartilhar conhecimento. Sua liderança foi essencial para elevar a confiabilidade do projeto e contribuir para o meu desenvolvimento profissional.",
+          "Trabalhei com Washington no projeto Compras, no qual ele teve um papel fundamental na evolução da qualidade técnica da aplicação. Além de implementar melhorias no projeto, ele estruturou uma iniciativa de testes automatizados que aumentou a cobertura da suíte RSpec de 35% para 85%. Durante esse processo, Washington foi responsável por me mentorar, criando e organizando cards de testes no Trello, explicando os cenários que deveriam ser cobertos e revisando minhas implementações. Sua orientação me ajudou a compreender melhor RSpec, boas práticas de testes e a importância de prevenir regressões. Washington demonstrou não apenas conhecimento técnico, mas também organização, paciência e capacidade de compartilhar conhecimento. Sua liderança foi essencial para elevar a confiabilidade do projeto e contribuir para o meu desenvolvimento profissional.",
         name: "Dev · Was Advisory",
         role: "Mentoria em RSpec · Projeto Compras",
       },
       {
         quote:
-          "Tive a oportunidade de ser mentorado por Washington durante a evolução do projeto Compras. Ele recebeu a responsabilidade de orientar dois desenvolvedores na criação e melhoria dos testes automatizados do sistema, organizando as atividades por meio de cards no Trello e acompanhando nosso progresso técnico. Washington participou diretamente das mudanças realizadas no projeto e liderou o trabalho que aumentou a cobertura da suíte RSpec de 35% para 89%. Durante a mentoria, ele nos ajudava a identificar cenários importantes, estruturar specs mais confiáveis e entender como os testes protegiam as regras de negócio contra regressões. Sua atuação combinou execução técnica, liderança e compartilhamento de conhecimento. Além de melhorar significativamente a qualidade do projeto, Washington criou um ambiente em que conseguimos evoluir como desenvolvedores e assumir as tarefas com mais autonomia.",
+          "Tive a oportunidade de ser mentorado por Washington durante a evolução do projeto Compras. Ele recebeu a responsabilidade de orientar dois desenvolvedores na criação e melhoria dos testes automatizados do sistema, organizando as atividades por meio de cards no Trello e acompanhando nosso progresso técnico. Washington participou diretamente das mudanças realizadas no projeto e liderou o trabalho que aumentou a cobertura da suíte RSpec de 35% para 85%. Durante a mentoria, ele nos ajudava a identificar cenários importantes, estruturar specs mais confiáveis e entender como os testes protegiam as regras de negócio contra regressões. Sua atuação combinou execução técnica, liderança e compartilhamento de conhecimento. Além de melhorar significativamente a qualidade do projeto, Washington criou um ambiente em que conseguimos evoluir como desenvolvedores e assumir as tarefas com mais autonomia.",
         name: "Dev · Was Advisory",
         role: "Mentoria em RSpec · Projeto Compras",
       },
@@ -3408,6 +3438,8 @@ push main ───→ deploy dev ─→ deploy prod (aprovação manual)`,
       more: "Mais",
       lightMode: "Mudar para o modo claro",
       projects: "Projetos",
+      dataPlatform: "Plataforma de dados",
+      howIWork: "Como eu trabalho",
       darkMode: "Mudar para o modo escuro",
       obrahub: "ObraHub",
       swarm: "Swarm",
@@ -3427,6 +3459,7 @@ push main ───→ deploy dev ─→ deploy prod (aprovação manual)`,
       pitchMore: "Performance, confiabilidade e arquitetura escalável. De sistemas backend complexos a experiências de usuário bem acabadas.",
       pitchStrong: "Problemas complexos. Soluções elegantes. Impacto mensurável.",
       downloadResume: "Baixar currículo",
+      howIWork: "Como eu trabalho",
       emailMe: "Mandar email",
       shippedFor: "entregue para",
       clients: ["Pare.Ai", "W/P Advisory", "Universe Pro", "Tork", "GoTechDS"],
@@ -3436,7 +3469,7 @@ push main ───→ deploy dev ─→ deploy prod (aprovação manual)`,
           "4 anos de Ruby on Rails em produção",
           "PostgreSQL ajustado em 14M+ linhas",
           "latência p99 3,5 s → 180 ms",
-          "cobertura de testes 35% → 89%",
+          "cobertura de testes 35% → 85%",
           "curriculo.pdf pronto para baixar",
         ],
         ready: "pronto",
@@ -3461,6 +3494,15 @@ push main ───→ deploy dev ─→ deploy prod (aprovação manual)`,
         "Gosto de resolver problemas complexos de engenharia, melhorar o fluxo de trabalho dos desenvolvedores e transformar ideias ambiciosas em software confiável.",
       ],
       more: "Mais sobre mim",
+      record: {
+        label: "Histórico",
+        items: [
+          { kicker: "01", title: "Construí sistemas complexos", summary: "Um SaaS tributário multi-tenant para **mais de 50 prefeituras** e um data lakehouse na AWS processando **2,4 TB por dia**, com custo de consulta **57% menor**.", href: "/data-platform", link: "Case da plataforma de dados" },
+          { kicker: "02", title: "Resolvi problemas reais", summary: "Fechei uma falha que expunha **242 mil registros** entre prefeituras; acabei com números duplicados usando **advisory locks**." },
+          { kicker: "03", title: "Tomei decisões de arquitetura", summary: "**Transactional outbox**, chaves de idempotência e circuit breakers: nenhuma falha externa perde ou duplica registros." },
+          { kicker: "04", title: "Entreguei resultados medidos", summary: "Rails 4 → 7 em **300 mil+ linhas** sem indisponibilidade; medição mensal de **55,8 s para 0,4 s**." },
+        ],
+      },
     },
     sectionIndex: {
       label: "Seções",
@@ -3475,10 +3517,10 @@ push main ───→ deploy dev ─→ deploy prod (aprovação manual)`,
       label: "// Medido em produção",
       heading: "Antes → depois, *em tráfego real*",
       items: [
-        { label: "endpoint crítico · 100k req/dia", before: "3,5 s", after: "180 ms", value: 19, start: 1, unit: "×", word: "mais rápido", kind: "time", from: 1, to: 180 / 3500 },
+        { label: "endpoint crítico · 10k+ req/dia", before: "3,5 s", after: "180 ms", value: 19, start: 1, unit: "×", word: "mais rápido", kind: "time", from: 1, to: 180 / 3500 },
         { label: "export csv · 1,77M linhas", before: "~80 h", after: "7 min", value: 690, start: 1, prefix: "~", unit: "×", word: "mais rápido", kind: "time", from: 1, to: 7 / 4800 },
         { label: "consulta · 14M linhas", before: "12,7 s", after: "0,2 ms", value: 0.2, start: 12700, decimals: 1, unit: " ms", word: "", note: "índice composto", kind: "time", from: 1, to: 0.2 / 12700 },
-        { label: "cobertura de testes · rspec", before: "35%", after: "89%", value: 54, start: 0, prefix: "+", unit: "", word: "pts", kind: "growth", from: 0.35, to: 0.89 },
+        { label: "cobertura de testes · rspec", before: "35%", after: "85%", value: 50, start: 0, prefix: "+", unit: "", word: "pts", kind: "growth", from: 0.35, to: 0.85 },
       ],
     },
     highlights: [
@@ -3631,7 +3673,7 @@ push main ───→ deploy dev ─→ deploy prod (aprovação manual)`,
         },
         {
           quote:
-            "Ele estruturou uma iniciativa de testes automatizados que levou a cobertura da suíte RSpec de 35% para 89%. No caminho, me mentorou: criando cards de teste no Trello, explicando quais cenários precisavam ser cobertos e revisando minhas implementações.",
+            "Ele estruturou uma iniciativa de testes automatizados que levou a cobertura da suíte RSpec de 35% para 85%. No caminho, me mentorou: criando cards de teste no Trello, explicando quais cenários precisavam ser cobertos e revisando minhas implementações.",
           name: "Samuel",
           role: "Desenvolvedor · W/P Advisory",
           context: "Projeto Compras · mentoria em RSpec",
@@ -3661,8 +3703,10 @@ push main ───→ deploy dev ─→ deploy prod (aprovação manual)`,
           period: "dez 2026 – atual",
           role: "Programador Pleno I",
           company: "Pare.Ai (subindo para Sênior)",
-          bullets: [],
-          stack: "Node.js · React · React Native · Delphi",
+          bullets: [
+            "Construí e integrei fluxos com IA usando n8n, APIs da OpenAI e modelos de linguagem (LLMs) para automatizar tarefas repetitivas, agilizar respostas e apoiar a operação do negócio.",
+          ],
+          stack: "Node.js · TypeScript · React · React Native · Delphi · n8n · OpenAI API",
         },
         {
           period: "ago 2026 – atual",
@@ -3689,15 +3733,16 @@ push main ───→ deploy dev ─→ deploy prod (aprovação manual)`,
             "**Qualidade e automação de testes:** suíte com cerca de 1.900 testes RSpec, Capybara e Cuprite, com 95% de cobertura de linhas, execução adicional sob RLS no CI e verificações de segurança com Brakeman e Bundler Audit.",
           ],
           stack: "Ruby on Rails 8.1 · Ruby 4 · PostgreSQL · Hotwire · Tailwind CSS 4 · Asaas · AWS S3 · RSpec · Docker · Railway",
+          links: [{ label: "Case do Tork", href: "/tork" }],
         },
         {
           period: "ago 2023 – nov 2026",
           role: "Desenvolvedor Full-Stack",
-          company: "W/P Advisory (PJ)",
+          company: "W/P Advisory (PJ com 3 clientes)",
           summary:
             "Backend Rails de uma plataforma multi-tenant de tributos e dívida ativa atendendo mais de 50 prefeituras. Liderei a frente de performance, o módulo de Extrato de Débitos, a integração com a API SINAL e a migração Rails 7 → 8 do módulo de parcelamentos.",
           bullets: [
-            "Reduzi um endpoint crítico de **3,5 s para 180 ms** eliminando N+1 e adicionando cache Redis em 3 camadas, com mais de 100 mil requisições por dia.",
+            "Reduzi um endpoint crítico de **3,5 s para 180 ms** eliminando N+1 e adicionando cache Redis em 3 camadas, com mais de 10 mil requisições por dia.",
             "Refiz a exportação CSV como pipeline assíncrono (Sidekiq, COPY do PostgreSQL, streaming para o S3): 1,77M registros foram de **~80 h para 7 min**.",
             "Desenhei índices compostos numa base de 14M linhas, levando uma consulta de **12,7 s para 0,2 ms**.",
             "Construí do zero o módulo de Extrato de Débitos como autor principal, **17 releases em 5 meses**, e acabei com os erros 500 recorrentes.",
@@ -3705,11 +3750,12 @@ push main ───→ deploy dev ─→ deploy prod (aprovação manual)`,
             "Integrei a API SINAL (**100 mil+ registros/mês**) com circuit breaker, retries e outbox: 99,9% de uptime e zero duplicados com um provedor instável.",
             "Corrigi uma corrida que gerava o mesmo número de protocolo 3× no clique duplo, usando um `pg_advisory_xact_lock` com escopo.",
             "Removi **33 índices sem uso** e adicionei índices únicos com migrações concorrentes, sem downtime.",
-            "Subi a cobertura de testes de **35% para 89%** com RSpec e Capybara, além de RuboCop e Brakeman no CI.",
+            "Subi a cobertura de testes de **35% para 85%** com RSpec e Capybara, além de RuboCop e Brakeman no CI.",
             "Evoluí o módulo de Parcelamentos na migração Rails 7 → 8 com **mais de 15 feature flags por prefeitura**: entregas 60% mais rápidas e 59% menos chamados de suporte.",
             "Operei produção em Kubernetes com ArgoCD, Grafana e Datadog, pegando incidentes antes dos usuários.",
           ],
-          stack: "Rails · PostgreSQL · Sidekiq · Redis · Kubernetes · Datadog",
+          stack: "Rails · Python · Node.js · React · React Native · Delphi · PostgreSQL · Sidekiq · Redis · Kubernetes · Datadog",
+          links: [{ label: "Como eu trabalho: as decisões por trás desses números", href: "/how-i-work" }],
         },
         {
           period: "jun 2023 – jul 2023",
@@ -3782,13 +3828,18 @@ push main ───→ deploy dev ─→ deploy prod (aprovação manual)`,
         },
         {
           label: "DevOps e cloud",
-          production: ["Sidekiq", "Kubernetes", "ArgoCD", "Datadog", "Grafana", "AWS S3", "Docker", "CI/CD", "Git", "Linux"],
-          builtWith: ["Terraform", "AWS Lambda", "Solid Queue", "RabbitMQ", "OpenTelemetry"],
+          production: ["Sidekiq", "Docker", "AWS S3", "AWS Lambda", "AWS SQS", "EventBridge", "Terraform", "Datadog", "Kubernetes", "ArgoCD", "Grafana", "CI/CD", "Git", "Linux"],
+          builtWith: ["Solid Queue", "RabbitMQ", "OpenTelemetry"],
         },
         {
           label: "Testes e qualidade",
           production: ["RSpec", "TDD", "Capybara", "RuboCop", "Brakeman", "Jest", "Vitest", "Supertest", "Playwright", "Cypress", "Testcontainers", "MSW", "ESLint", "Prettier", "Stryker"],
           builtWith: ["Selenium"],
+        },
+        {
+          label: "Engenharia de dados",
+          production: ["AWS Glue", "PySpark", "Airflow (MWAA)", "Athena", "Apache Iceberg", "Step Functions", "DynamoDB", "ETL / ELT", "PostgreSQL COPY"],
+          builtWith: ["SageMaker"],
         },
         {
           label: "Arquitetura",

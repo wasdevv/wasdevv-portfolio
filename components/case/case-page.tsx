@@ -1,5 +1,6 @@
 "use client"
 
+import { MoreTags, limitTags } from "@/components/home/tags"
 import { ArrowUpRight } from "lucide-react"
 import { motion } from "framer-motion"
 import type { ReactNode } from "react"
@@ -47,7 +48,7 @@ export type Case = {
   meta: string[]
   stack: string[]
   links?: { label: string; href: string }[]
-  /** Rendered between the hero and the first section (e.g. the demo video). */
+  /** Shown beside the hero text on wide screens, below it on smaller ones (e.g. the demo video). */
   media?: ReactNode
   sections: CaseSection[]
 }
@@ -84,7 +85,6 @@ export function CasePage({ data }: { data: Case }) {
   return (
     <main id="main" className="w-full flex-1 font-geist">
       <CaseHero data={data} />
-      {data.media ? <div className={`${shell} pb-8`}>{data.media}</div> : null}
       <div className={`${shell} pb-24`}>
         {data.sections.map((section) => (
           <Section key={section.id} section={section} />
@@ -96,51 +96,64 @@ export function CasePage({ data }: { data: Case }) {
 
 function CaseHero({ data }: { data: Case }) {
   const enter = useEnter(0.1)
+  const mediaEnter = useEnter(0.2)
   return (
-    <header className={`${shell} pb-16 pt-20 md:pt-28`}>
-      <p className={`${labelClass} mb-6`}>{data.label}</p>
-      <h1 className="m-0 text-[clamp(2.6rem,1.4rem+4vw,5rem)] font-medium leading-[0.98] tracking-[-0.03em] text-hp-lilac">
-        {data.title}
-      </h1>
-      <WordReveal
-        as="p"
-        text={data.tagline}
-        className="m-0 mt-4 max-w-[30ch] text-[clamp(1.4rem,1rem+1.6vw,2.2rem)] leading-[1.2] tracking-[-0.02em] text-hp-lilac-soft"
-      />
-      <motion.div {...enter}>
-        <p className="m-0 mt-8 max-w-[68ch] text-[17px] leading-[1.7] text-hp-lilac-soft">{data.lead}</p>
-        <p className="m-0 mt-8 flex flex-wrap gap-x-2 font-jb text-[12px] uppercase tracking-[0.14em] text-hp-lilac-soft">
-          {data.meta.map((m, i, all) => (
-            <span key={m} className="whitespace-nowrap">
-              {m}
-              {i < all.length - 1 ? <span className="text-hp-violet"> ·</span> : null}
-            </span>
-          ))}
-        </p>
-        <ul aria-label="Stack" className="m-0 mt-6 flex list-none flex-wrap gap-2 p-0">
-          {data.stack.map((tech) => (
-            <li key={tech} className="rounded-full border border-hp-line-2 px-3 py-1 font-plex-mono text-[13px] text-hp-lilac-soft">
-              {tech}
-            </li>
-          ))}
-        </ul>
-        {data.links?.length ? (
-          <p className="m-0 mt-8 flex flex-wrap gap-x-6 gap-y-2">
-            {data.links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                target={l.href.startsWith("http") ? "_blank" : undefined}
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 font-jb text-[12px] uppercase tracking-[0.14em] text-hp-violet hover:text-hp-lilac"
-              >
-                {l.label}
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
+    <header
+      className={`${shell} pb-16 pt-20 md:pt-28 ${
+        data.media ? "grid gap-x-14 gap-y-12 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] xl:items-center" : ""
+      }`}
+    >
+      <div className="min-w-0">
+        <p className={`${labelClass} mb-6`}>{data.label}</p>
+        <h1 className="m-0 text-[clamp(2.6rem,1.4rem+4vw,5rem)] font-medium leading-[0.98] tracking-[-0.04em] text-hp-lilac">
+          {data.title}
+        </h1>
+        <WordReveal
+          as="p"
+          text={data.tagline}
+          className="m-0 mt-4 max-w-[30ch] text-[clamp(1.4rem,1rem+1.6vw,2.2rem)] leading-[1.2] tracking-[-0.02em] text-hp-lilac-soft"
+        />
+        <motion.div {...enter}>
+          <p className="m-0 mt-8 max-w-[68ch] text-[17px] leading-[1.7] text-hp-lilac-soft">{data.lead}</p>
+          <p className="m-0 mt-8 flex flex-wrap gap-x-2 font-jb text-[12px] uppercase tracking-[0.14em] text-hp-lilac-soft">
+            {data.meta.map((m, i, all) => (
+              <span key={m} className="whitespace-nowrap">
+                {m}
+                {i < all.length - 1 ? <span className="text-hp-lilac-dim"> ·</span> : null}
+              </span>
             ))}
           </p>
-        ) : null}
-      </motion.div>
+          <ul aria-label="Stack" className="m-0 mt-6 flex list-none flex-wrap gap-2 p-0">
+            {limitTags(data.stack).shown.map((tech) => (
+              <li key={tech} className="rounded-full border border-hp-line-2 px-3 py-1 font-plex-mono text-[13px] text-hp-lilac-soft">
+                {tech}
+              </li>
+            ))}
+            <MoreTags rest={limitTags(data.stack).rest} className="rounded-full border border-hp-line-2 px-3 py-1 font-plex-mono text-[13px] text-hp-lilac-soft" />
+          </ul>
+          {data.links?.length ? (
+            <p className="m-0 mt-8 flex flex-wrap gap-x-6 gap-y-2">
+              {data.links.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  target={l.href.startsWith("http") ? "_blank" : undefined}
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 font-jb text-[12px] uppercase tracking-[0.14em] text-hp-violet hover:text-hp-lilac"
+                >
+                  {l.label}
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              ))}
+            </p>
+          ) : null}
+        </motion.div>
+      </div>
+      {data.media ? (
+        <motion.div {...mediaEnter} className="mx-auto w-full min-w-0 max-w-[960px] xl:max-w-none">
+          {data.media}
+        </motion.div>
+      ) : null}
     </header>
   )
 }
@@ -157,7 +170,7 @@ function Section({ section }: { section: CaseSection }) {
         <p className={labelClass}>{section.label}</p>
         <h2
           id={`${section.id}-title`}
-          className="m-0 mt-3 text-[clamp(1.6rem,1.2rem+1.2vw,2.3rem)] font-medium leading-[1.15] tracking-[-0.02em] text-hp-lilac"
+          className="m-0 mt-3 text-[clamp(1.6rem,1.2rem+1.2vw,2.3rem)] font-semibold leading-[1.15] tracking-[-0.03em] text-hp-lilac"
         >
           <Emphasis text={section.title} />
         </h2>
@@ -188,7 +201,7 @@ function Block({ block }: { block: CaseBlock }) {
           <ol className="m-0 list-none p-0">
             {block.items.map((step, i) => (
               <li key={step} className="flex gap-4 border-t border-hp-line py-3.5 last:border-b">
-                <span className="w-6 shrink-0 font-plex-mono text-[13px] text-hp-violet">{String(i + 1).padStart(2, "0")}</span>
+                <span className="w-6 shrink-0 font-plex-mono text-[13px] text-hp-lilac-dim">{String(i + 1).padStart(2, "0")}</span>
                 <span className="text-hp-lilac-soft">{step}</span>
               </li>
             ))}
@@ -241,7 +254,7 @@ function Block({ block }: { block: CaseBlock }) {
               } ${i === 2 ? "lg:border-l lg:pl-5" : ""}`}
             >
               <dt className="text-[13px] leading-snug text-hp-lilac-dim">{s.label}</dt>
-              <dd className="m-0 text-[clamp(1.6rem,1.2rem+1.2vw,2.25rem)] font-medium leading-none tracking-[-0.03em] text-hp-violet">
+              <dd className="m-0 text-[clamp(1.6rem,1.2rem+1.2vw,2.25rem)] font-semibold leading-none tracking-[-0.03em] text-hp-lilac">
                 <CountUp text={s.value} />
               </dd>
             </div>
@@ -271,7 +284,7 @@ function Block({ block }: { block: CaseBlock }) {
                       <td
                         key={i}
                         className={`border-b border-hp-line py-3 pr-6 align-top ${
-                          i === 0 ? "font-plex-mono text-hp-violet" : "text-hp-lilac-soft"
+                          i === 0 ? "font-plex-mono text-hp-lilac" : "text-hp-lilac-soft"
                         }`}
                       >
                         {cell}
@@ -336,7 +349,7 @@ function Block({ block }: { block: CaseBlock }) {
                 <p className="m-0 flex gap-2 text-[15px] leading-[1.6] text-hp-lilac">
                   <span aria-hidden="true" className="text-hp-violet">→</span>
                   <span>
-                    <span className="mr-2 font-jb text-[11px] uppercase tracking-[0.14em] text-hp-violet md:hidden">{block.head[2]}</span>
+                    <span className="mr-2 font-jb text-[11px] uppercase tracking-[0.14em] text-hp-lilac-dim md:hidden">{block.head[2]}</span>
                     {row.after}
                   </span>
                 </p>

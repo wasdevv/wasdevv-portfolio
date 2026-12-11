@@ -71,6 +71,8 @@ export function HomeNav({ themeToggle = false }: { themeToggle?: boolean }) {
   ]
   const more = [
     { href: "/projects", label: n.projects },
+    { href: "/data-platform", label: n.dataPlatform },
+    { href: "/how-i-work", label: n.howIWork },
     { href: "/resume", label: n.resume },
   ]
   const sections = [...primary, ...more]

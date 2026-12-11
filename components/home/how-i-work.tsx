@@ -10,7 +10,7 @@ export function HomeHowIWork() {
 
   return (
     <section id="how" aria-labelledby="how-title" className={`${shell} pb-28 pt-16`}>
-      <h2 id="how-title" className="m-0 mb-12 text-[40px] font-bold leading-[1.1] tracking-[-0.02em]">
+      <h2 id="how-title" className="m-0 mb-12 text-[40px] font-semibold leading-[1.1] tracking-[-0.04em]">
         {h.title}
       </h2>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-12">
@@ -25,7 +25,7 @@ export function HomeHowIWork() {
 
       <div className="mt-28">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <h2 id="skills-title" className="m-0 text-[40px] font-bold leading-[1.1] tracking-[-0.02em]">
+          <h2 id="skills-title" className="m-0 text-[40px] font-semibold leading-[1.1] tracking-[-0.04em]">
             {s.title}
           </h2>
           <p className="m-0 flex flex-wrap gap-5 text-sm text-hp-muted">

@@ -1,5 +1,6 @@
 "use client"
 
+import { MoreTags, limitTags } from "./tags"
 import Link from "next/link"
 import { Maximize2, Minimize2, Pause, Play, Volume2, VolumeX } from "lucide-react"
 import { motion, useMotionValue, useTransform } from "framer-motion"
@@ -220,15 +221,15 @@ export function TorkCard() {
   return (
     <article className="grid items-center gap-x-12 gap-y-8 border-t border-hp-line py-12 font-geist lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
       <div className="order-2 min-w-0 lg:order-1">
-        <h3 className="m-0 mb-2 text-[30px] font-bold tracking-[-0.01em] text-hp-lilac">{copy.title}</h3>
-        <p className="m-0 mb-4 font-plex-mono text-[13px] text-hp-violet">{copy.kicker}</p>
+        <h3 className="m-0 mb-2 text-[30px] font-semibold tracking-[-0.03em] text-hp-lilac">{copy.title}</h3>
+        <p className="m-0 mb-4 font-plex-mono text-[13px] text-hp-lilac-dim">{copy.kicker}</p>
         <p className="m-0 mb-7 max-w-[48ch] text-hp-lilac-soft">{copy.body}</p>
 
         <dl className="m-0 mb-8 grid grid-cols-3 border-y border-hp-line">
           {copy.figures.map((f, i) => (
             <div key={f.label} className={`flex flex-col-reverse justify-end gap-1.5 py-4 ${i > 0 ? "border-l border-hp-line pl-4" : "pr-4"}`}>
               <dt className="text-[13px] leading-snug text-hp-lilac-dim">{f.label}</dt>
-              <dd className="m-0 text-[clamp(1.6rem,1.2rem+1.2vw,2.25rem)] font-medium leading-none tracking-[-0.03em] text-hp-violet">
+              <dd className="m-0 text-[clamp(1.6rem,1.2rem+1.2vw,2.25rem)] font-semibold leading-none tracking-[-0.03em] text-hp-lilac">
                 <CountUp text={f.value} />
               </dd>
             </div>
@@ -271,7 +272,7 @@ export function TorkCard() {
         </ol>
 
         <ul aria-label="Stack" className="m-0 mb-7 flex list-none flex-wrap gap-2 p-0">
-          {STACK.split(" · ").map((tech) => (
+          {limitTags(STACK.split(" · ")).shown.map((tech) => (
             <li
               key={tech}
               className="rounded-full border border-hp-line-2 px-3 py-1 font-plex-mono text-[13px] text-hp-lilac-soft"
@@ -279,6 +280,7 @@ export function TorkCard() {
               {tech}
             </li>
           ))}
+          <MoreTags rest={limitTags(STACK.split(" · ")).rest} className="rounded-full border border-hp-line-2 px-3 py-1 font-plex-mono text-[13px] text-hp-lilac-soft" />
         </ul>
         <Link href="/tork" className="font-semibold text-hp-violet hover:underline hover:underline-offset-4">
           {copy.cta}

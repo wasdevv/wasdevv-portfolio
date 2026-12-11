@@ -14,7 +14,7 @@ export function HomeFooter({ contact = true }: { contact?: boolean }) {
       <div className={`${shell} pb-12 ${contact ? "pt-28" : "pt-8"}`}>
         {contact ? (
           <>
-            <h2 className="m-0 mb-4 max-w-[16ch] text-[clamp(40px,7vw,56px)] font-bold leading-[1.05] tracking-[-0.025em]">
+            <h2 className="m-0 mb-4 max-w-[16ch] text-[clamp(40px,7vw,56px)] font-semibold leading-[1.05] tracking-[-0.04em]">
               {f.title}
             </h2>
             <p className="m-0 mb-10 font-plex-mono text-sm text-hp-cyan">{f.kicker}</p>

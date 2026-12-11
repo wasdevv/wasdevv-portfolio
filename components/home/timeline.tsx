@@ -15,7 +15,7 @@ export const timelineRowClass =
 export const timelineLabelClass = "m-0 font-plex-mono text-sm text-hp-muted"
 
 /** Section title: same size and weight in every timeline section. */
-export const timelineTitleClass = "m-0 text-[40px] font-bold leading-[1.1] tracking-[-0.02em]"
+export const timelineTitleClass = "m-0 text-[40px] font-semibold leading-[1.1] tracking-[-0.04em]"
 
 /** Grey track, a violet fill driven by `fill` (0 → 1), and a dot that lights when `entered`. */
 export function TimelineTrack({
@@ -33,10 +33,10 @@ export function TimelineTrack({
       className="absolute bottom-10 left-0 top-12 w-px lg:relative lg:bottom-auto lg:left-auto lg:top-auto"
     >
       <span className="absolute inset-0 bg-hp-line-2" />
-      <motion.span className="absolute inset-0 origin-top bg-hp-violet" style={reduce ? { scaleY: 1 } : { scaleY: fill }} />
+      <motion.span className="absolute inset-0 origin-top bg-hp-lilac-dim" style={reduce ? { scaleY: 1 } : { scaleY: fill }} />
       <span className="absolute -left-[3.5px] -top-1 h-2 w-2 rounded-full bg-hp-line-3" />
       <span
-        className={`absolute -left-[3.5px] -top-1 h-2 w-2 rounded-full bg-hp-violet shadow-[0_0_0_4px_rgba(196,161,255,.18)] ${
+        className={`absolute -left-[3.5px] -top-1 h-2 w-2 rounded-full bg-hp-lilac shadow-[0_0_0_4px_var(--hp-line)] ${
           reduce ? "" : "transition-opacity duration-500"
         } ${entered || reduce ? "opacity-100" : "opacity-0"}`}
       />

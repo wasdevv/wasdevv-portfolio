@@ -27,7 +27,7 @@ export function SwarmCard() {
           <ol className="m-0 grid list-none grid-cols-1 gap-x-5 gap-y-4 p-0 sm:grid-cols-2 xl:grid-cols-5">
             {copy.lifecycle.map((step, i) => (
               <li key={step.title} className="min-w-0 border-t border-hp-line pt-3">
-                <span className="font-plex-mono text-[12px] text-hp-violet">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-plex-mono text-[12px] text-hp-lilac-dim">{String(i + 1).padStart(2, "0")}</span>
                 <span className="mt-1 block text-[15px] font-medium leading-snug text-hp-lilac">{step.title}</span>
                 <span className="mt-1 block text-[13px] leading-snug text-hp-lilac-dim">{step.text}</span>
               </li>

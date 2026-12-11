@@ -83,7 +83,7 @@ export function HomeProof() {
               } ${i > 0 ? "lg:pl-8" : ""}`}
             >
               <dt className="text-[15px] leading-snug text-hp-lilac-dim">{h.label}</dt>
-              <dd className="m-0 text-[clamp(2rem,1.5rem+1.6vw,2.75rem)] font-medium leading-none tracking-[-0.03em] text-hp-violet">
+              <dd className="m-0 text-[clamp(2rem,1.5rem+1.6vw,2.75rem)] font-semibold leading-none tracking-[-0.03em] text-hp-lilac">
                 <CountUp text={h.value} />
               </dd>
             </div>
@@ -118,11 +118,9 @@ function MetricColumn({ item, locale, className }: { item: Item; locale: string;
     minimumFractionDigits: item.decimals ?? 0,
     maximumFractionDigits: item.decimals ?? 0,
   })
-  const figure = useTransform(progress, (v) => {
-    const n = item.start + (item.value - item.start) * v
-    // Decimals only once the figure is small (the 12,700 → 0.2 ms countdown).
-    return item.decimals && Math.abs(n) < 10 ? fine.format(n) : whole.format(Math.round(n))
-  })
+  // The headline figure is always the final value (SSR included); only the bar animates.
+  const n = item.value
+  const figure = item.decimals && Math.abs(n) < 10 ? fine.format(n) : whole.format(Math.round(n))
 
   return (
     <li ref={ref} className={`group flex flex-col border-hp-line px-0 py-8 md:px-6 ${className}`}>
@@ -131,10 +129,10 @@ function MetricColumn({ item, locale, className }: { item: Item; locale: string;
         <span>{item.label}</span>
       </p>
 
-      <p className="m-0 mt-6 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 leading-none text-hp-violet">
-        <span className="text-[clamp(2.25rem,1.6rem+1.8vw,3.25rem)] font-medium tabular-nums tracking-[-0.03em]">
+      <p className="m-0 mt-6 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 leading-none text-hp-lilac">
+        <span className="text-[clamp(2.25rem,1.6rem+1.8vw,3.25rem)] font-semibold tabular-nums tracking-[-0.03em]">
           {item.prefix}
-          <motion.span>{figure}</motion.span>
+          <span>{figure}</span>
           {item.unit}
         </span>
         {item.word ? <span className={`${italicWordClass} text-[1.45rem] text-hp-lilac`}>{item.word}</span> : null}

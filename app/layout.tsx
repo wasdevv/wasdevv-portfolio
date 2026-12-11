@@ -1,24 +1,14 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Geist, IBM_Plex_Mono, IBM_Plex_Sans, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
+import { Geist, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { LanguageProvider } from '@/components/language-provider'
 import { hpThemeScript } from '@/lib/hp-theme'
 import { PageTransition } from '@/components/page-transition'
 
-// One type system for the whole site: IBM Plex Sans for reading, Plex Mono only
-// for code, data and measurements.
-const plexSans = IBM_Plex_Sans({
-  variable: '--font-ibm-plex-sans',
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-})
-const plexMono = IBM_Plex_Mono({
-  variable: '--font-ibm-plex-mono',
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-})
-// Display pair borrowed from omp.sh, used by the homepage hero for now.
+// Three families for the whole site: Geist for reading and headings,
+// JetBrains Mono only for labels, dates, tags and code, and Instrument Serif
+// italic for the one emphasised phrase per section.
 const geist = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
 const jetbrainsMono = JetBrains_Mono({
   variable: '--font-jetbrains-mono',
@@ -34,11 +24,15 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Washington Cardoso — Backend Engineer',
+    default: 'Washington Cardoso — Full-Stack Software Engineer',
     template: '%s — Washington Cardoso',
   },
-  description:
-    'Rails and PostgreSQL developer who makes slow apps fast and keeps them correct, on software used by 50+ Brazilian municipalities.',
+  description: "Full-Stack Software Engineer. I build systems that don't break under pressure.",
+  openGraph: {
+    title: "Washington Cardoso — Full-Stack Software Engineer",
+    description: "Full-Stack Software Engineer. I build systems that don't break under pressure.",
+    type: "website",
+  },
   // Just a bold serif "W" on a transparent background, rendered to PNG so every
   // browser shows the same glyph: light on dark browser chrome, dark on light.
   icons: {
@@ -66,7 +60,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`dark ${plexSans.variable} ${plexMono.variable} ${geist.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} bg-background`}
+      className={`dark ${geist.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} bg-background`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: hpThemeScript }} />

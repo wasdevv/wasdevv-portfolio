@@ -11,9 +11,8 @@ import { HomeTestimonials } from "@/components/home/testimonials"
 import { HomeWork } from "@/components/home/work"
 
 export const metadata: Metadata = {
-  title: "Washington Cardoso — Backend Engineer",
-  description:
-    "Rails and PostgreSQL developer who makes slow apps fast and keeps them correct, on software used by 50+ Brazilian municipalities.",
+  title: { absolute: "Washington Cardoso — Full-Stack Software Engineer" },
+  description: "Full-Stack Software Engineer. I build systems that don't break under pressure.",
 }
 
 // The homepage has its own fixed dark design (no sidebar or theme toggle);

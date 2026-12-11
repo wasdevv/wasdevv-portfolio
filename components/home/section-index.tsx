@@ -8,7 +8,8 @@ import { scrollToElement, useLenis } from "./smooth-scroll"
 const SECTIONS = ["about", "experience", "work", "contact"] as const
 type SectionId = (typeof SECTIONS)[number]
 
-// Fixed index on the right edge of the homepage: one thin segment per section;
+// Fixed index on the right edge of the homepage (screens ≥ 1440px only, so it
+// never overlaps content): one thin segment per section;
 // the current one turns white and fills with that section's progress.
 export function SectionIndex() {
   const { t } = useLanguage()
@@ -63,7 +64,7 @@ export function SectionIndex() {
   return (
     <nav
       aria-label={labels.label}
-      className="fixed right-5 top-1/2 z-30 hidden -translate-y-1/2 items-center gap-4 lg:flex"
+      className="fixed right-5 top-1/2 z-30 hidden -translate-y-1/2 items-center gap-4 min-[1440px]:flex"
     >
       <div className="relative h-5 w-32 text-right">
         <AnimatePresence mode="wait" initial={false}>

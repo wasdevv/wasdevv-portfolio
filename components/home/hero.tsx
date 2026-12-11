@@ -1,6 +1,7 @@
 "use client"
 
 import { ArrowRight, Download } from "lucide-react"
+import Link from "next/link"
 import { useLanguage } from "@/components/language-provider"
 import { profile } from "@/lib/portfolio-data"
 
@@ -73,6 +74,12 @@ export function HomeHero() {
               {h.emailMe}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </a>
+            <Link
+              href="/how-i-work"
+              className="inline-flex min-h-[52px] items-center px-3 text-base font-medium text-hp-lilac-soft underline decoration-hp-violet/50 underline-offset-4 hover:text-hp-lilac hover:decoration-hp-violet"
+            >
+              {h.howIWork}
+            </Link>
           </div>
 
           <p className="mt-10 font-jb lg:whitespace-nowrap text-[13px] leading-[1.8] text-hp-lilac-dim">
