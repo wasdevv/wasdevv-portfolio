@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Geist, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import { LanguageProvider } from '@/components/language-provider'
 import { hpThemeScript } from '@/lib/hp-theme'
@@ -9,17 +9,28 @@ import { PageTransition } from '@/components/page-transition'
 // Three families for the whole site: Geist for reading and headings,
 // JetBrains Mono only for labels, dates, tags and code, and Instrument Serif
 // italic for the one emphasised phrase per section.
-const geist = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
-const jetbrainsMono = JetBrains_Mono({
-  variable: '--font-jetbrains-mono',
-  subsets: ['latin'],
-  weight: ['400', '500'],
+// Self-hosted (app/fonts, OFL): next/font/google fetches from Google during the
+// build, and that step has failed on Vercel with Turbopack.
+const geist = localFont({
+  src: './fonts/geist-variable.woff2',
+  variable: '--font-geist-sans',
+  weight: '100 900',
+  display: 'swap',
 })
-const instrumentSerif = Instrument_Serif({
+const jetbrainsMono = localFont({
+  src: [
+    { path: './fonts/jetbrains-mono-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/jetbrains-mono-latin-500-normal.woff2', weight: '500', style: 'normal' },
+  ],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
+})
+const instrumentSerif = localFont({
+  src: './fonts/instrument-serif-latin-400-italic.woff2',
   variable: '--font-instrument-serif',
-  subsets: ['latin'],
   weight: '400',
   style: 'italic',
+  display: 'swap',
 })
 
 export const metadata: Metadata = {
